@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lukas Sieder</title>
+<meta name="description" content="Lukas Sieder, Profi-Skifahrer aus Italien: Ergebnisse nach Saison, FIS-Rang, Skigebiete und Kontakt.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%2032%2032'%3E%3Crect%20width%3D'32'%20height%3D'32'%20rx%3D'6'%20fill%3D'%23071c31'%2F%3E%3Cpath%20d%3D'M3%2026%2013%208l5%208%203-4%208%2014z'%20fill%3D'%23fff'%2F%3E%3C%2Fsvg%3E">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap">
+<link rel="stylesheet" href="stil.css">
+<script src="js/app.js" defer></script>
+</head>
+<body>
+<canvas id="schnee" aria-hidden="true"></canvas>
+
+<header class="oben">
+  <a class="marke" href="#start">Lukas Sieder</a>
+  <nav id="nav" aria-label="Menü" data-a="menue"><a href="#steckbrief" data-t="navSteckbrief">Steckbrief</a><a href="#lauf" data-t="navAbfahrt">Abfahrt</a><a href="#tafel" data-t="navErgebnisse">Ergebnisse</a><a href="#galerie" data-t="navGalerie">Galerie</a><a href="#kontakt" data-t="navKontakt">Kontakt</a></nav>
+  <div id="sprachen" role="group" aria-label="Sprache" data-a="sprache"><button type="button" data-s="de" lang="de" aria-label="Deutsch">DE</button><button type="button" data-s="en" lang="en" aria-label="English">EN</button><button type="button" data-s="it" lang="it" aria-label="Italiano">IT</button></div>
+  <button id="menu" type="button" aria-expanded="false" aria-controls="nav" data-t="menue">Menü</button>
+  <i id="linie"></i>
+</header>
+
+<main>
+<!-- Abend am Lift -->
+<section class="hero" id="start">
+  <div class="bild"><div id="szene"><div class="foto">
+    <img class="berg" src="bilder/hero-klein.jpg" srcset="bilder/hero-klein.jpg 1800w,bilder/hero-gross.jpg 2880w" sizes="max(100vw,178vh)" width="2880" height="1620" fetchpriority="high" alt="" data-alt="altBerg">
+    <div class="daemmerung"></div>
+    <h1 class="wort"><span class="vor">Lukas </span><span class="auf">Sieder</span></h1>
+    <img class="vorn" src="bilder/berge-vorn-klein.webp" srcset="bilder/berge-vorn-klein.webp 1800w,bilder/berge-vorn.webp 2880w" sizes="max(100vw,178vh)" alt="">
+    <div class="bahn b" id="bahn-b"><img class="klemme" src="bilder/klemme-b.webp" alt=""><img class="kabine" src="bilder/gondel-b.webp" alt=""></div>
+    <div class="bahn a" id="bahn-a"><img class="klemme" src="bilder/klemme-a.webp" alt=""><img class="kabine" src="bilder/gondel-a.webp" alt=""></div>
+  </div></div></div>
+  <div class="lead">
+    <p id="beruf"></p>
+    <a class="knopf" href="#lauf" data-t="los">Fahr seine Rennen ab</a>
+  </div>
+</section>
+
+<!-- Nacht auf der Piste -->
+<section class="nacht" id="steckbrief">
+  <div class="aussage"><div id="text"></div><div class="face" id="portrait" hidden></div></div>
+  <div class="bild">
+    <p class="label" id="rangtext"></p>
+    <div class="foto">
+      <p class="wort" id="rangzahl" data-steigt></p>
+      <img class="vorn" src="bilder/nacht-vorn-klein.webp" srcset="bilder/nacht-vorn-klein.webp 1500w,bilder/nacht-vorn.webp 2600w" sizes="max(100vw,900px)" width="2600" height="1463" alt="" data-alt="altNacht">
+    </div>
+  </div>
+</section>
+
+<section class="tag" data-hell>
+  <div class="karte eis" data-rein="hoch"><p class="fein" data-t="weitereRaenge"></p><ul id="punkte"></ul><dl id="fakten"></dl></div>
+  <div class="weg" id="weg">
+    <h2 id="wegtitel"></h2>
+    <p class="fein" id="wegtext"></p>
+    <div class="wahl" id="wegwahl" role="group" aria-label="Disziplin wählen" data-a="disziplinWahl"></div>
+    <div class="verlauf" id="verlauf" tabindex="0" role="slider" aria-label="Punkteliste wählen" data-a="listeWahl">
+      <svg aria-hidden="true"></svg>
+      <div class="seilbahn" aria-hidden="true"><img class="klemme" src="bilder/klemme-b.webp" alt=""><img class="kabine" src="bilder/gondel-b.webp" alt=""></div>
+      <p class="schild eis" aria-hidden="true"><b></b><span></span><span></span></p>
+    </div>
+    <button id="listenknopf" type="button" aria-controls="listen"></button>
+    <div id="listen" hidden></div>
+  </div>
+</section>
+
+<!-- Die Abfahrt -->
+<section class="lauf" id="lauf" data-hell>
+  <div class="buehne">
+    <div id="himmel"><img id="kulisse" src="bilder/wald-vorn-klein.webp" srcset="bilder/wald-vorn-klein.webp 1500w,bilder/wald-vorn.webp 2600w" sizes="max(130vw,150vh)" alt=""></div>
+    <canvas id="piste" aria-hidden="true"></canvas>
+    <div class="hud">
+      <h2 class="vor" id="laufzahl"></h2>
+      <div class="uhr eis"><span id="uhr">0:00,00</span><small id="torzahl"></small></div>
+      <p class="hinweis" id="hinweis"></p>
+      <div class="anzeige" id="anzeige"></div>
+      <div class="steuer"><button class="knopf" id="fahren" type="button">Lauf starten</button><a href="#tafel" id="alleSehen"></a></div>
+    </div>
+  </div>
+</section>
+
+<section class="tafel" id="tafel" data-hell>
+  <h2 data-t="titelTafel">Platzierungen nach Saison</h2>
+  <div id="saisons" role="group" aria-label="Saison wählen" data-a="saisonWahl"></div>
+  <p id="bilanz" aria-live="polite"></p>
+  <div id="filter" role="group" aria-label="Nach Disziplin filtern" data-a="filtern"></div>
+  <ol id="rennen"></ol>
+  <div class="weiter"><button id="mehr" type="button" aria-controls="rennen" hidden></button><button id="aeltere" type="button" aria-controls="rennen" hidden></button></div>
+  <p class="fein"><span data-t="ortTipp"></span> <span data-t="daten">Daten:</span> <a data-fis data-t="fisLink" href="https://www.fis-ski.com/">FIS-Profil mit allen aktuellen Ergebnissen</a>, <span id="stand"></span>.</p>
+</section>
+
+<!-- Das Podest wächst aus den Rennen: je mehr Siege, desto höher die Stufe -->
+<section class="podest" id="podest" data-hell>
+  <h2 id="podesttitel" data-rein="links"></h2>
+  <p class="fein" id="podesttext"></p>
+  <ol id="stufen"></ol>
+</section>
+
+<section class="galerie" id="galerie" data-hell>
+  <h2 data-t="navGalerie">Galerie</h2>
+  <div class="streifen" id="streifen" tabindex="0" role="region" aria-label="Galerie" data-a="navGalerie"></div>
+  <div class="unter"><p class="fein" data-t="galerieHinweis"></p><div class="pfeile">
+    <button id="zurueck" type="button" aria-label="Voriges Bild" data-a="bildZurueck"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg></button>
+    <button id="weiter" type="button" aria-label="Nächstes Bild" data-a="bildWeiter"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button></div></div>
+</section>
+
+<!-- Morgen im Ziel -->
+<section class="ziel" id="ziel" data-hell>
+  <div class="bild"><div class="foto">
+    <h2 class="wort" id="zielwort" data-steigt>Ziel</h2>
+    <img class="vorn" src="bilder/wald-vorn-klein.webp" srcset="bilder/wald-vorn-klein.webp 1500w,bilder/wald-vorn.webp 2600w" sizes="max(100vw,900px)" width="2600" height="1463" loading="lazy" alt="" data-alt="altFassa">
+  </div></div>
+  <p class="zeit eis" id="zeit" hidden></p>
+  <div class="kontakt" id="kontakt">
+    <h3 data-t="navKontakt">Kontakt</h3><dl id="wege"></dl>
+    <h3 id="sponsoren" data-t="sponsoren">Sponsoren</h3><ul id="partner"></ul>
+  </div>
+</section>
+</main>
+
+<footer>
+  <p><span data-t="fotos">Fotos:</span> Stefan Mercier, Lorenzo Marucchi, iuliu illes (<a href="https://unsplash.com/license">Unsplash</a>)</p>
+  <p class="breit" id="gebietfotos"></p>
+</footer>
+</body>
+</html>
