@@ -3,9 +3,9 @@
   "version": "1.0.0",
   "private": true,
   "scripts": {
-    "build": "tsc && tsc -p tsconfig.server.json && npm run bundle",
+    "build": "tsc && npm run bundle",
     "watch": "npm run bundle -- --watch",
-    "start": "npm run build && node server/server.js",
+    "start": "npm run build && tsc -p tsconfig.server.json && node lokal/webserver.js",
     "bundle": "esbuild src/main.ts --bundle --minify --target=es2020 --format=iife --loader:.webp=dataurl --loader:.jpg=dataurl --outfile=js/app.js --log-level=warning"
   },
   "devDependencies": {
