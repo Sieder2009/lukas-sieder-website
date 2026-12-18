@@ -3,8 +3,8 @@ import type { Gebiet } from "./typen";
 /* Bilder der Galerie: Skigebiete, in denen Lukas Rennen gefahren ist, das neueste Ergebnis zuerst.
    "ort" muss genau so heißen wie in ERGEBNISSE (daten.ts). Platz, Disziplin und Datum kommen von dort.
    Eigenes Foto einsetzen: als "gebiet-….webp" in den Ordner "bilder" legen,
-   quer 1600 x 1143 und "-klein" mit 1100 x 786, hoch 1080 x 1500 und "-klein" mit 720 x 1000.
-   Name und Lizenz der Fotografen müssen auf der Seite stehen bleiben, sie erscheinen unten im Fuß. */
+   quer 1600 x 1143 und "-klein" mit 1100 x 786, hoch 1080 x 1500 und "-klein" mit 720 x 1000, dazu "-mini" mit 264 x 188 für das Podest.
+   Name und Lizenz der Fotografen müssen auf der Seite stehen bleiben, sie erscheinen im Bildnachweis (rechtliches.ts). */
 
 const BY = { name: "CC BY 4.0", link: "https://creativecommons.org/licenses/by/4.0/" };
 const BY3 = { name: "CC BY 3.0", link: "https://creativecommons.org/licenses/by/3.0/" };

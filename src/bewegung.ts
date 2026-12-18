@@ -43,19 +43,21 @@ export function container(wurzel: ParentNode = document): void {
 /** Alles, was am Scrollen hängt: Kopfleiste und aufgehende Wörter. */
 export function scrollen(): void {
   const kopf = document.querySelector("header");
-  const linie = document.getElementById("linie");
+  const reiter = document.getElementById("reiter");
+  const ziele = [...document.querySelectorAll<HTMLAnchorElement>("#nav a")];
   let geplant = false;
   const male = (): void => {
     geplant = false;
-    const weg = document.documentElement.scrollHeight - innerHeight;
-    if (linie) linie.style.transform = `scaleX(${weg > 0 ? Math.min(1, scrollY / weg) : 0})`;
     kopf?.classList.toggle("oben", scrollY < 24);
-    let hell = false;
-    for (const s of document.querySelectorAll("[data-hell]")) {
-      const r = s.getBoundingClientRect();
-      if (r.top <= 30 && r.bottom > 30) hell = true;
+    // Der weiße Reiter springt im Menü zu dem Abschnitt, der gerade zu sehen ist
+    const jetzt = ziele.filter((a) => (document.querySelector(a.hash)?.getBoundingClientRect().top ?? Infinity) < innerHeight * 0.45).pop();
+    for (const a of ziele) {
+      if (a === jetzt) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current");
     }
-    kopf?.classList.toggle("hell", hell);
+    if (reiter) {
+      if (jetzt) { reiter.style.left = `${jetzt.offsetLeft}px`; reiter.style.width = `${jetzt.offsetWidth}px`; }
+      reiter.classList.toggle("da", Boolean(jetzt));
+    }
     if (ruhig.matches) return;
 
     // Die großen Wörter gehen hinter dem Grat auf wie der Mond

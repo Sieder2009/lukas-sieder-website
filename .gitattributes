@@ -1,4 +1,3 @@
 * text=auto eol=lf
 *.cmd text eol=crlf
-js/app.js linguist-generated
-server/server.js linguist-generated
+js/*.js linguist-generated

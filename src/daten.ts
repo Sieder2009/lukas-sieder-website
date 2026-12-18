@@ -5,6 +5,8 @@ import type { Ergebnis, Sportler } from "./typen";
 
 export const SPORTLER: Sportler = {
   name: "Lukas Sieder",
+  // Adresse der Website im Internet. Google braucht sie.
+  adresse: "https://lukassieder.siggidy.dev/",
   beruf: {
     de: "Lukas Sieder, Profi-Skifahrer aus Italien. Slalom und Riesenslalom.",
     en: "Lukas Sieder, professional ski racer from Italy. Slalom and giant slalom.",
@@ -36,19 +38,19 @@ export const SPORTLER: Sportler = {
   ],
   kontakt: [
     { name: "Instagram", wert: "@sieder_lukas", link: "https://www.instagram.com/sieder_lukas/" },
-    { name: { de: "E-Mail", en: "Email", it: "E-mail" }, wert: { de: "folgt", en: "coming soon", it: "in arrivo" } },
-    { name: "Management", wert: { de: "folgt", en: "coming soon", it: "in arrivo" } },
+    // Weitere Wege einfach ergänzen, sie erscheinen unten im Fuß:
+    // { name: { de: "E-Mail", en: "Email", it: "E-mail" }, wert: "name@beispiel.it", link: "mailto:name@beispiel.it" },
   ],
-  // Stehen ganz unten. Gibt es ein Logo: Datei in den Ordner "bilder" legen und hier logo: "bilder/…" ergänzen.
+  // Was hier ausgefüllt ist, erscheint im Impressum.
+  impressum: { anschrift: "", email: "", telefon: "", steuernummer: "" },
+  // Stehen unten vor dem Fuß. Gibt es ein Logo: Datei in den Ordner "bilder" legen und hier logo: "bilder/…" ergänzen.
   sponsoren: [
     {
       name: "Atomic",
-      zusatz: { de: "Ski und Schuhe", en: "Skis and boots", it: "Sci e scarponi" },
       link: "https://www.atomic.com/",
     },
     {
       name: { de: "Milchhof Sterzing", en: "Milchhof Sterzing", it: "Latteria Vipiteno" },
-      zusatz: { de: "Aus Südtirol", en: "From South Tyrol", it: "Dall'Alto Adige" },
       link: { de: "https://www.milchhof-sterzing.it/", en: "https://www.latteria-vipiteno.it/en", it: "https://www.latteria-vipiteno.it/it" },
     },
   ],

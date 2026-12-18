@@ -5,6 +5,16 @@ export const SPRACHEN: Sprache[] = ["de", "en", "it"];
 const GEBIET: Record<Sprache, string> = { de: "de-DE", en: "en-GB", it: "it-IT" };
 
 const TEXTE = {
+  // Titel und Beschreibung, wie sie bei Google stehen: höchstens etwa 60 und 155 Zeichen
+  seitentitel: { de: "Lukas Sieder | Skirennfahrer aus Südtirol, Ergebnisse", en: "Lukas Sieder | Alpine ski racer from South Tyrol, Italy", it: "Lukas Sieder | Sciatore alpino dell'Alto Adige, risultati" },
+  beschreibung: {
+    de: "Lukas Sieder fährt Slalom und Riesenslalom für die Fiamme Gialle. Ergebnisse nach Saison, {n} Podestplätze, bester FIS-Rang im Slalom: {r}.",
+    en: "Lukas Sieder races slalom and giant slalom for the Fiamme Gialle. Results by season, {n} podiums, best FIS slalom rank: {r}.",
+    it: "Lukas Sieder gareggia in slalom e gigante per le Fiamme Gialle. Risultati per stagione, {n} podi, miglior posizione FIS in slalom: {r}.",
+  },
+  berufWort: { de: "Skirennfahrer", en: "Alpine ski racer", it: "Sciatore alpino" },
+  sportart: { de: "Ski alpin", en: "Alpine skiing", it: "Sci alpino" },
+  altVorschau: { de: "Der Name Sieder hinter verschneiten Bergen im Abendlicht, davor zwei Gondeln", en: "The name Sieder behind snowy mountains at dusk with two gondolas in front", it: "Il nome Sieder dietro montagne innevate al tramonto, davanti due cabine" },
   menue: { de: "Menü", en: "Menu", it: "Menu" },
   navSteckbrief: { de: "Steckbrief", en: "Profile", it: "Profilo" },
   navAbfahrt: { de: "Abfahrt", en: "Ski run", it: "Discesa" },
@@ -24,11 +34,23 @@ const TEXTE = {
   wegText: { de: "{d}: Rang auf der FIS-Punkteliste seit {s}. Bester Rang {b}, je kleiner die Zahl, desto besser.", en: "{d}: rank on the FIS points list since {s}. Best rank {b}, lower is better.", it: "{d}: posizione nella lista punti FIS dalla stagione {s}. Miglior posizione {b}: più basso è il numero, meglio è." },
   disziplinWahl: { de: "Disziplin wählen", en: "Choose a discipline", it: "Scegli la disciplina" },
   listeWahl: { de: "Punkteliste wählen", en: "Choose a points list", it: "Scegli la lista punti" },
-  listenAuf: { de: "Alle {n} Punktelisten zeigen", en: "Show all {n} points lists", it: "Mostra tutte le {n} liste punti" },
-  listenZu: { de: "Punktelisten ausblenden", en: "Hide the points lists", it: "Nascondi le liste punti" },
-  spalteListe: { de: "Liste", en: "List", it: "Lista" },
-  spalteRang: { de: "Rang", en: "Rank", it: "Posto" },
-  spaltePunkte: { de: "Punkte", en: "Points", it: "Punti" },
+  listenTitel: { de: "{d}: seine besten Ränge", en: "{d}: his best ranks", it: "{d}: le sue migliori posizioni" },
+  besteZuerst: { de: "Beste zuerst", en: "Best first", it: "Prima le migliori" },
+  neuesteZuerst: { de: "Neueste zuerst", en: "Newest first", it: "Prima le più recenti" },
+  listenAuf: { de: "Alle {n} Punktelisten aufklappen", en: "Open all {n} points lists", it: "Apri tutte le {n} liste punti" },
+  listenZu: { de: "Alle zuklappen", en: "Close all", it: "Chiudi tutte" },
+  listenZahl: { de: "{n} Listen", en: "{n} lists", it: "{n} liste" },
+  listenRest: { de: "Auf {n} älteren Listen hat er in dieser Disziplin noch keine Punkte.", en: "On {n} older lists he has no points in this discipline yet.", it: "In {n} liste più vecchie non ha ancora punti in questa disciplina." },
+  inListe: { de: "{nr}. Liste", en: "{nr} list", it: "{nr}ª lista" },
+  besterRang: { de: "Bester Rang", en: "Best rank", it: "Miglior posto" },
+  seitDem: { de: "Seit dem {a}", en: "Since {a}", it: "Dal {a}" },
+  fussSeite: { de: "Auf dieser Seite", en: "On this page", it: "In questa pagina" },
+  fussKontakt: { de: "Folgen", en: "Follow", it: "Segui" },
+  fussInfo: { de: "Infos", en: "Info", it: "Info" },
+  fisProfil: { de: "FIS-Profil", en: "FIS profile", it: "Profilo FIS" },
+  menueZu: { de: "Zu", en: "Close", it: "Chiudi" },
+  schliessen: { de: "Schließen", en: "Close", it: "Chiudi" },
+  folge: { de: "Folge Lukas auf Instagram", en: "Follow Lukas on Instagram", it: "Segui Lukas su Instagram" },
   podestTitel: { de: "{n} Podestplätze", en: "{n} podiums", it: "{n} podi" },
   podestText: { de: "Alle ersten, zweiten und dritten Plätze seit {a}, in allen Rennkategorien.", en: "Every first, second and third place since {a}, in all race categories.", it: "Tutti i primi, secondi e terzi posti dal {a}, in tutte le categorie di gara." },
   zweite: { de: "zweite Plätze", en: "second places", it: "secondi posti" },
@@ -72,10 +94,11 @@ const TEXTE = {
   stand: { de: "Stand {a}", en: "as of {a}", it: "aggiornati al {a}" },
   galerieHinweis: { de: "Skigebiete, in denen Lukas Rennen gefahren ist", en: "Ski areas where Lukas has raced", it: "Le stazioni sciistiche dove Lukas ha gareggiato" },
   amPlatz: { de: "{n}. Platz", en: "{n} place", it: "{n}° posto" },
-  gebietfotos: { de: "Skigebiete, zugeschnitten und teils farblich angepasst:", en: "Ski areas, cropped and partly colour-corrected:", it: "Stazioni sciistiche, ritagliate e in parte corrette nei colori:" },
+  gebietfotos: { de: "Skigebiete, zugeschnitten und teils farblich angepasst", en: "Ski areas, cropped and partly colour-corrected", it: "Stazioni sciistiche, ritagliate e in parte corrette nei colori" },
   bildZurueck: { de: "Voriges Bild", en: "Previous picture", it: "Immagine precedente" },
   bildWeiter: { de: "Nächstes Bild", en: "Next picture", it: "Immagine successiva" },
   ziel: { de: "Ziel", en: "Finish", it: "Arrivo" },
+  zuruf: { de: "HOPP LUKAS", en: "GO LUKAS", it: "FORZA LUKAS" },
   laufzeit: { de: "Deine Laufzeit: {z}", en: "Your time: {z}", it: "Il tuo tempo: {z}" },
   sponsoren: { de: "Sponsoren", en: "Sponsors", it: "Sponsor" },
   fotos: { de: "Fotos:", en: "Photos:", it: "Foto:" },
@@ -141,11 +164,8 @@ export const langesDatum = (iso: string): string => {
 };
 export const kurzDatum = (iso: string): string => iso.split("-").reverse().join(aktuell === "de" ? "." : "/");
 
-export function ersteSprache(): Sprache {
-  let s = "";
-  try { s = localStorage.getItem("sprache") ?? ""; } catch { /* ohne Speicher geht es auch */ }
-  s ||= navigator.language.slice(0, 2);
-  return SPRACHEN.find((x) => x === s) ?? "de";
+export function gemerkteSprache(): string {
+  try { return localStorage.getItem("sprache") ?? ""; } catch { return ""; }
 }
 export function merkeSprache(s: Sprache): void {
   try { localStorage.setItem("sprache", s); } catch { /* ohne Speicher geht es auch */ }

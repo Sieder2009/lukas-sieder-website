@@ -42,6 +42,8 @@ export interface PunkteStand {
 
 export interface Sportler {
   name: string;
+  /** Adresse der Website, z. B. "https://www.beispiel.it/"; leer = noch nicht im Internet */
+  adresse: string;
   beruf: Text;
   /** Pfad zum Porträt, z. B. "bilder/portrait.jpg"; leer = Platzhalter */
   portrait: string;
@@ -53,12 +55,12 @@ export interface Sportler {
   fakten: [Text, Text][];
   text: Text[];
   kontakt: Kontakt[];
+  impressum: { anschrift: string; email: string; telefon: string; steuernummer: string };
   sponsoren: Sponsor[];
 }
 
 export interface Sponsor {
   name: Text;
-  zusatz: Text;
   /** Dorthin führt der Name */
   link: Text;
   /** Pfad zum Logo, z. B. "bilder/milchhof.svg"; fehlt es, steht dort der Name */

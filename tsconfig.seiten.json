@@ -1,0 +1,6 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": { "types": ["node"] },
+  "include": ["src/seiten.ts", "src/bilder.d.ts"],
+  "exclude": []
+}

@@ -14,11 +14,14 @@ const TYPEN: Record<string, string> = {
   ".png": "image/png",
   ".webp": "image/webp",
   ".svg": "image/svg+xml",
+  ".woff2": "font/woff2",
+  ".txt": "text/plain; charset=utf-8",
+  ".xml": "application/xml; charset=utf-8",
 };
 
 /** Nur die Dateien der Website sind erreichbar, nicht der ganze Ordner. */
 function erlaubt(pfad: string): boolean {
-  return pfad === "index.html" || pfad === "stil.css" || pfad.startsWith(`js${sep}`) || pfad.startsWith(`bilder${sep}`);
+  return ["index.html", join("en", "index.html"), join("it", "index.html"), "stil.css", "robots.txt", "sitemap.xml"].includes(pfad) || ["js", "bilder", "schrift"].some((ordner) => pfad.startsWith(ordner + sep));
 }
 
 /** Antwort bekommen nur dieser Computer und Geräte im eigenen Netz, niemand aus dem Internet. */
@@ -30,7 +33,12 @@ const server = createServer(async (anfrage, antwort) => {
   try {
     if (!eigenesNetz(anfrage.socket.remoteAddress ?? "")) throw new Error("fremdes Netz");
     const adresse = decodeURIComponent((anfrage.url ?? "/").split("?")[0] ?? "/");
-    const pfad = normalize(adresse === "/" ? "index.html" : adresse.slice(1));
+    if (adresse === "/en" || adresse === "/it") {
+      antwort.writeHead(301, { Location: `${adresse}/` });
+      antwort.end();
+      return;
+    }
+    const pfad = normalize(adresse.endsWith("/") ? `${adresse.slice(1)}index.html` : adresse.slice(1));
     const typ = TYPEN[extname(pfad).toLowerCase()];
     if (!typ || !erlaubt(pfad)) throw new Error("nicht erlaubt");
     const inhalt = await readFile(join(WURZEL, pfad));
